@@ -1,0 +1,16 @@
+name: pz9-auth
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: pz9
+    ports: ["5439:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pz9"]
+      interval: 2s
+      retries: 20
+    volumes: ["data:/var/lib/postgresql/data"]
+volumes:
+  data:
